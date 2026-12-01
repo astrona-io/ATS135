@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Branches in your repository after git fetch</title>
+  <desc id="desc">The commits 4c793af, 650b187 and 0a140a2 form one line. After git fetch, the remote-tracking branch origin/main points to the new commit 0a140a2, while the local branch main still points to 650b187. git pull would move main forward to 0a140a2.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .dash { fill: none; stroke: #7b8494; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="frame" x="20" y="20" width="800" height="240" rx="10"/>
+  <text class="strong" x="420" y="46" text-anchor="middle">Your repository after git fetch</text>
+  <rect class="box" x="60" y="110" width="160" height="56" rx="6"/>
+  <text class="code" x="140" y="134" text-anchor="middle">4c793af</text>
+  <text x="140" y="155" text-anchor="middle">Add the crew list</text>
+  <rect class="box" x="320" y="110" width="180" height="56" rx="6"/>
+  <text class="code" x="410" y="134" text-anchor="middle">650b187</text>
+  <text x="410" y="155" text-anchor="middle">Set the launch window</text>
+  <rect class="ok" x="600" y="110" width="180" height="56" rx="6"/>
+  <text class="code" x="690" y="134" text-anchor="middle">0a140a2</text>
+  <text x="690" y="155" text-anchor="middle">Add the supplies</text>
+  <path class="line" d="M318 138 L222 138" marker-end="url(#arrow)"/>
+  <path class="line" d="M598 138 L502 138" marker-end="url(#arrow)"/>
+  <text class="label" x="270" y="130" text-anchor="middle">parent</text>
+  <text class="label" x="550" y="130" text-anchor="middle">parent</text>
+  <rect class="ask" x="350" y="200" width="120" height="36" rx="6"/>
+  <text class="code" x="410" y="223" text-anchor="middle">main</text>
+  <path class="line" d="M410 198 L410 168" marker-end="url(#arrow)"/>
+  <rect class="ok" x="620" y="62" width="140" height="32" rx="6"/>
+  <text class="code" x="690" y="83" text-anchor="middle">origin/main</text>
+  <path class="line" d="M690 96 L690 108" marker-end="url(#arrow)"/>
+  <path class="dash" d="M472 218 C560 218 640 210 680 170" marker-end="url(#arrow)"/>
+  <text class="label" x="585" y="236" text-anchor="middle">git pull moves main here</text>
+  <text class="label" x="420" y="284" text-anchor="middle">git fetch moved only origin/main. Your branch main and your files did not change.</text>
+</svg>

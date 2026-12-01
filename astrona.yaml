@@ -1,0 +1,190 @@
+# Course manifest for ATS135 - Git Fundamentals: Working With Others (ATP025).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the official Git documentation.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS135
+  title: 'Git Fundamentals: Working With Others'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Working With Others, the sixth
+    domain of Git Fundamentals: remotes over HTTPS and SSH, fetch, pull and push with upstream
+    branches, rejected pushes, feature branches, pull requests, rebase and cherry-pick.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Working With Others
+  description: Remotes over HTTPS and SSH, fetch, pull and push, upstream branches, rejected
+    pushes, feature branches, pull requests, rebase and cherry-pick.
+  status: alpha
+  content:
+  - type: reading
+    title: Working With Others
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Connect To A Remote
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Remotes And Origin
+    path: sections/section-010/module-10/course-010-remotes-and-origin.md
+  - type: reading
+    title: HTTPS And Credential Helpers
+    path: sections/section-010/module-10/course-020-https-and-credential-helpers.md
+  - type: reading
+    title: SSH Keys
+    path: sections/section-010/module-10/course-030-ssh-keys.md
+  - type: reading
+    title: Connect A Repository To The Lab Server Over SSH — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Connect A Repository To The Lab Server Over SSH
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: git-remote
+    task_kind: build
+    learning_goals:
+    - Create an SSH key, add the lab Git server as the remote origin and connect to it over
+      SSH.
+    tags:
+    - git
+    - git-remote
+    - ssh
+    resources:
+    - name: git remote
+      url: https://git-scm.com/docs/git-remote
+    - name: gitcredentials
+      url: https://git-scm.com/docs/gitcredentials
+  - type: reading
+    title: Connect A Repository To The Lab Server Over SSH — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Connect To A Remote'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Fetch, Pull And Push
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Fetch And Remote-Tracking Branches
+    path: sections/section-010/module-20/course-010-fetch-and-remote-tracking-branches.md
+  - type: reading
+    title: Push And Upstream Branches
+    path: sections/section-010/module-20/course-020-push-and-upstream.md
+  - type: reading
+    title: Rejected Pushes
+    path: sections/section-010/module-20/course-030-rejected-pushes.md
+  - type: reading
+    title: Push A Branch And Fix A Rejected Push — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Push A Branch And Fix A Rejected Push
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: git-push
+    task_kind: troubleshooting
+    learning_goals:
+    - Push a new branch with an upstream, then fix a rejected push by integrating the remote
+      commits without force.
+    tags:
+    - git
+    - git-push
+    - git-pull
+    - upstream
+    resources:
+    - name: git push
+      url: https://git-scm.com/docs/git-push
+    - name: git fetch
+      url: https://git-scm.com/docs/git-fetch
+    - name: git pull
+      url: https://git-scm.com/docs/git-pull
+  - type: reading
+    title: Push A Branch And Fix A Rejected Push — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Fetch, Pull And Push'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Feature Branches And Pull Requests
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Feature Branches And Pull Requests
+    path: sections/section-010/module-30/course-010-feature-branches-and-pull-requests.md
+  - type: reading
+    title: Rebase
+    path: sections/section-010/module-30/course-020-rebase.md
+  - type: reading
+    title: Rebase A Feature Branch And Open A Pull Request — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Rebase A Feature Branch And Open A Pull Request
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: git-rebase
+    task_kind: build
+    learning_goals:
+    - Rebase a feature branch onto an updated main, push it and open a pull request on the
+      lab Git server.
+    tags:
+    - git
+    - git-rebase
+    - pull-request
+    resources:
+    - name: git rebase
+      url: https://git-scm.com/docs/git-rebase
+    - name: git push
+      url: https://git-scm.com/docs/git-push
+    - name: git cherry-pick
+      url: https://git-scm.com/docs/git-cherry-pick
+  - type: reading
+    title: Rebase A Feature Branch And Open A Pull Request — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Cherry-Pick
+    path: sections/section-010/module-30/course-030-cherry-pick.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Feature Branches And Pull Requests'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 15
+    pass_score: 70

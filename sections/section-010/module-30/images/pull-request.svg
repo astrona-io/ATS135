@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" width="840" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">The path of a change through a pull request</title>
+  <desc id="desc">You commit on the feature branch radio-check, push it with git push -u, open a pull request from radio-check into main, a teammate reviews it, and the server merges it into main.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="label" x="95" y="40" text-anchor="middle">your repository</text>
+  <text class="label" x="560" y="40" text-anchor="middle">lab Git server</text>
+  <rect class="ask" x="20" y="60" width="150" height="70" rx="6"/>
+  <text class="strong" x="95" y="88" text-anchor="middle">Commit</text>
+  <text class="code" x="95" y="112" text-anchor="middle">radio-check</text>
+  <rect class="box" x="200" y="60" width="150" height="70" rx="6"/>
+  <text class="strong" x="275" y="88" text-anchor="middle">Push</text>
+  <text class="code" x="275" y="112" text-anchor="middle">git push -u</text>
+  <rect class="box" x="380" y="60" width="150" height="70" rx="6"/>
+  <text class="strong" x="455" y="88" text-anchor="middle">Pull request</text>
+  <text class="code" x="455" y="112" text-anchor="middle">radio-check → main</text>
+  <rect class="box" x="560" y="60" width="120" height="70" rx="6"/>
+  <text class="strong" x="620" y="88" text-anchor="middle">Review</text>
+  <text x="620" y="112" text-anchor="middle">teammate</text>
+  <rect class="ok" x="710" y="60" width="110" height="70" rx="6"/>
+  <text class="strong" x="765" y="88" text-anchor="middle">Merge</text>
+  <text class="code" x="765" y="112" text-anchor="middle">main</text>
+  <path class="line" d="M172 95 L198 95" marker-end="url(#arrow)"/>
+  <path class="line" d="M352 95 L378 95" marker-end="url(#arrow)"/>
+  <path class="line" d="M532 95 L558 95" marker-end="url(#arrow)"/>
+  <path class="line" d="M682 95 L708 95" marker-end="url(#arrow)"/>
+  <path class="line" d="M620 132 C620 175 120 175 95 132" marker-end="url(#arrow)"/>
+  <text class="label" x="360" y="190" text-anchor="middle">changes asked: commit and push again, the pull request follows the branch</text>
+</svg>

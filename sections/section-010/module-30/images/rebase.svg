@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">A feature branch before and after git rebase main</title>
+  <desc id="desc">Before: main has the new commit c8f0bc6 on top of 650b187, and radio-check has f678095 and 81360ea on top of 650b187. After git rebase main: radio-check has new copies 515b71f and c34176d on top of c8f0bc6. The old commits are no longer on a branch.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .old { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="frame" x="20" y="20" width="390" height="270" rx="10"/>
+  <text class="strong" x="215" y="46" text-anchor="middle">Before</text>
+  <rect class="box" x="40" y="140" width="100" height="40" rx="6"/>
+  <text class="code" x="90" y="165" text-anchor="middle">650b187</text>
+  <rect class="ok" x="170" y="70" width="100" height="40" rx="6"/>
+  <text class="code" x="220" y="95" text-anchor="middle">c8f0bc6</text>
+  <rect class="ask" x="170" y="210" width="100" height="40" rx="6"/>
+  <text class="code" x="220" y="235" text-anchor="middle">f678095</text>
+  <rect class="ask" x="295" y="210" width="100" height="40" rx="6"/>
+  <text class="code" x="345" y="235" text-anchor="middle">81360ea</text>
+  <path class="line" d="M168 92 L120 138" marker-end="url(#arrow)"/>
+  <path class="line" d="M168 228 L120 182" marker-end="url(#arrow)"/>
+  <path class="line" d="M293 230 L272 230" marker-end="url(#arrow)"/>
+  <text class="code" x="300" y="95">main</text>
+  <text class="code" x="300" y="200">radio-check</text>
+  <rect class="frame" x="430" y="20" width="390" height="270" rx="10"/>
+  <text class="strong" x="625" y="46" text-anchor="middle">After git rebase main</text>
+  <rect class="box" x="450" y="140" width="100" height="40" rx="6"/>
+  <text class="code" x="500" y="165" text-anchor="middle">650b187</text>
+  <rect class="ok" x="580" y="140" width="100" height="40" rx="6"/>
+  <text class="code" x="630" y="165" text-anchor="middle">c8f0bc6</text>
+  <rect class="ask" x="580" y="70" width="100" height="40" rx="6"/>
+  <text class="code" x="630" y="95" text-anchor="middle">515b71f</text>
+  <rect class="ask" x="705" y="70" width="100" height="40" rx="6"/>
+  <text class="code" x="755" y="95" text-anchor="middle">c34176d</text>
+  <rect class="old" x="580" y="220" width="100" height="40" rx="6"/>
+  <text class="code" x="630" y="245" text-anchor="middle" fill="#7b8494">f678095</text>
+  <path class="line" d="M578 160 L552 160" marker-end="url(#arrow)"/>
+  <path class="line" d="M630 112 L630 138" marker-end="url(#arrow)"/>
+  <path class="line" d="M703 90 L682 90" marker-end="url(#arrow)"/>
+  <path class="line" d="M578 238 L540 182" marker-end="url(#arrow)"/>
+  <text class="code" x="690" y="165">main</text>
+  <text class="code" x="705" y="60">radio-check</text>
+  <text class="label" x="690" y="245">old copy</text>
+  <text class="label" x="420" y="315" text-anchor="middle">Yellow: your commits. Rebase makes new copies with new IDs on top of main.</text>
+</svg>

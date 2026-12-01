@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Why the server rejects the push</title>
+  <desc id="desc">Both histories start at commit 0a140a2. The server's main has Kai's commit 2651fe3 on top. Your main has your commit 68ef67a on top instead. Moving the server's main to 68ef67a would drop 2651fe3, so the server rejects the push.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .dash { fill: none; stroke: #7b8494; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="frame" x="20" y="20" width="380" height="160" rx="10"/>
+  <text class="strong" x="210" y="46" text-anchor="middle">Lab Git server: main</text>
+  <rect class="box" x="50" y="80" width="150" height="56" rx="6"/>
+  <text class="code" x="125" y="104" text-anchor="middle">0a140a2</text>
+  <text x="125" y="125" text-anchor="middle">Add the supplies</text>
+  <rect class="ok" x="240" y="80" width="140" height="56" rx="6"/>
+  <text class="code" x="310" y="104" text-anchor="middle">2651fe3</text>
+  <text x="310" y="125" text-anchor="middle">Add the oxygen</text>
+  <path class="line" d="M238 108 L202 108" marker-end="url(#arrow)"/>
+  <text x="210" y="160" text-anchor="middle">Kai pushed first.</text>
+  <rect class="frame" x="440" y="20" width="380" height="160" rx="10"/>
+  <text class="strong" x="630" y="46" text-anchor="middle">Your repository: main</text>
+  <rect class="box" x="470" y="80" width="150" height="56" rx="6"/>
+  <text class="code" x="545" y="104" text-anchor="middle">0a140a2</text>
+  <text x="545" y="125" text-anchor="middle">Add the supplies</text>
+  <rect class="ask" x="660" y="80" width="140" height="56" rx="6"/>
+  <text class="code" x="730" y="104" text-anchor="middle">68ef67a</text>
+  <text x="730" y="125" text-anchor="middle">Add the navigator</text>
+  <path class="line" d="M658 108 L622 108" marker-end="url(#arrow)"/>
+  <text x="630" y="160" text-anchor="middle">Your commit has no 2651fe3 in its history.</text>
+  <rect class="bad" x="190" y="200" width="460" height="40" rx="6"/>
+  <text class="code" x="420" y="225" text-anchor="middle">! [rejected]  main -&gt; main (fetch first)</text>
+  <text class="label" x="420" y="282" text-anchor="middle">Fix: git pull to bring 2651fe3 into your main, then git push again.</text>
+</svg>

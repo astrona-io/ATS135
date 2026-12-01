@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 280" width="840" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">Where the two files of an SSH key pair go</title>
+  <desc id="desc">ssh-keygen writes the private key id_ed25519 and the public key id_ed25519.pub to ~/.ssh. Only the public key is copied to the student account on the lab Git server. Git then connects over SSH on port 2222, and the server checks the answer of the private key with the stored public key.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="frame" x="20" y="20" width="360" height="220" rx="10"/>
+  <text class="strong" x="200" y="46" text-anchor="middle">Your computer: ~/.ssh</text>
+  <rect class="ask" x="45" y="66" width="310" height="60" rx="6"/>
+  <text class="code" x="200" y="90" text-anchor="middle">id_ed25519</text>
+  <text x="200" y="112" text-anchor="middle">private key, never leaves</text>
+  <rect class="ok" x="45" y="150" width="310" height="60" rx="6"/>
+  <text class="code" x="200" y="174" text-anchor="middle">id_ed25519.pub</text>
+  <text x="200" y="196" text-anchor="middle">public key, safe to share</text>
+  <rect class="frame" x="480" y="20" width="340" height="220" rx="10"/>
+  <text class="strong" x="650" y="46" text-anchor="middle">Lab Git server</text>
+  <rect class="ok" x="505" y="150" width="290" height="60" rx="6"/>
+  <text class="code" x="650" y="174" text-anchor="middle">student: playground key</text>
+  <text x="650" y="196" text-anchor="middle">copy of the public key</text>
+  <rect class="box" x="505" y="66" width="290" height="60" rx="6"/>
+  <text class="code" x="650" y="90" text-anchor="middle">ssh://git@localhost:2222</text>
+  <text x="650" y="112" text-anchor="middle">checks the answer</text>
+  <path class="line" d="M357 180 L503 180" marker-end="url(#arrow)"/>
+  <text class="label" x="430" y="172" text-anchor="middle">copy once</text>
+  <path class="line" d="M357 96 L503 96" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="label" x="430" y="88" text-anchor="middle">challenge</text>
+  <text class="label" x="420" y="266" text-anchor="middle">Yellow: secret. Green: shared. Only the challenge and its answer cross the network.</text>
+</svg>

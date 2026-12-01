@@ -1,0 +1,206 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats135-010-01
+course_id: ATS135
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Connect To A Remote
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats135-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a remote.
+  source_readings:
+  - sections/section-010/module-10/course-010-remotes-and-origin.md
+  prompt: What does `git remote add origin http://localhost:3000/student/bridge.git` do?
+  options:
+  - id: a
+    text: It copies every commit of the server into the repository.
+    explanation: '`git remote add` does not contact the server. Commits arrive only with commands such
+      as `git fetch`.'
+  - id: b
+    text: It saves the name `origin` for that address in the repository's settings.
+    explanation: Correct. The command writes the name and the address into `.git/config`.
+  - id: c
+    text: It creates the repository `student/bridge` on the server.
+    explanation: Git never creates repositories on a server. The repository must exist already.
+  - id: d
+    text: It sends the local commits to the server.
+    explanation: Sending commits is the job of `git push`.
+  correct_option: b
+  explanation: A remote is a name for the address of another copy of the repository. Adding it changes
+    only the local settings.
+- id: ats135-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why the first remote is called origin.
+  source_readings:
+  - sections/section-010/module-10/course-010-remotes-and-origin.md
+  prompt: Why do most repositories have a remote named `origin`?
+  options:
+  - id: a
+    text: Git refuses to push to a remote with any other name.
+    explanation: Any name works. `origin` is only the usual one.
+  - id: b
+    text: '`git clone` names the remote of the cloned repository `origin`.'
+    explanation: Correct. The name says where the copy came from, and most guides expect it.
+  - id: c
+    text: '`origin` is the name of the main branch on the server.'
+    explanation: The branch is usually `main`. `origin` names the remote.
+  - id: d
+    text: Hosting services rename every remote to `origin`.
+    explanation: A hosting service cannot change the remotes of your local repository.
+  correct_option: b
+  explanation: '`git clone` adds the address it cloned from as a remote called `origin`. When you add
+    a remote yourself, you usually pick the same name.'
+- id: ats135-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List remotes with their addresses.
+  source_readings:
+  - sections/section-010/module-10/course-010-remotes-and-origin.md
+  prompt: Which command lists the remotes of a repository together with their fetch and push addresses?
+  options:
+  - id: a
+    text: '`git remote`'
+    explanation: Without `-v`, Git prints only the names.
+  - id: b
+    text: '`git remote -v`'
+    explanation: Correct. `-v` prints each name with its fetch and its push address.
+  - id: c
+    text: '`git branch -r`'
+    explanation: That lists remote-tracking branches, not the addresses.
+  - id: d
+    text: '`git config --global --list`'
+    explanation: Remotes are saved in the repository's own `.git/config`, not in the global settings.
+  correct_option: b
+  explanation: '`git remote -v` prints two lines per remote: the address to fetch from and the address
+    to push to.'
+- id: ats135-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Change the address of an existing remote.
+  source_readings:
+  - sections/section-010/module-10/course-010-remotes-and-origin.md
+  prompt: '`git remote add origin ssh://git@localhost:2222/student/bridge.git` prints `error: remote origin
+    already exists.` You want `origin` to use this SSH address. What do you run?'
+  options:
+  - id: a
+    text: '`git remote add --force origin ssh://git@localhost:2222/student/bridge.git`'
+    explanation: '`git remote add` has no option that replaces an existing remote.'
+  - id: b
+    text: '`git remote rename origin ssh://git@localhost:2222/student/bridge.git`'
+    explanation: '`rename` changes the name, not the address.'
+  - id: c
+    text: '`git remote set-url origin ssh://git@localhost:2222/student/bridge.git`'
+    explanation: Correct. `set-url` keeps the name and replaces the address.
+  - id: d
+    text: '`git clone ssh://git@localhost:2222/student/bridge.git`'
+    explanation: That makes a second repository. The existing remote keeps its old address.
+  correct_option: c
+  explanation: '`git remote set-url <name> <address>` changes where an existing remote points, for example
+    from HTTPS to SSH.'
+- id: ats135-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what a credential helper does.
+  source_readings:
+  - sections/section-010/module-10/course-020-https-and-credential-helpers.md
+  prompt: You set `git config --global credential.helper store`. What changes?
+  options:
+  - id: a
+    text: Git encrypts the commits it sends.
+    explanation: The helper only deals with the login. Encryption comes from HTTPS or SSH.
+  - id: b
+    text: After the next login, Git saves the user name and password in `~/.git-credentials` and stops
+      asking for them.
+    explanation: Correct. The `store` helper writes them in plain text to that file.
+  - id: c
+    text: Git switches every remote from HTTPS to SSH.
+    explanation: The helper does not change any remote address.
+  - id: d
+    text: The server stops asking who you are.
+    explanation: The server still asks; the helper answers for you.
+  correct_option: b
+  explanation: A credential helper gives Git the saved login before Git asks you. `store` keeps it unencrypted
+    on disk, and `cache` keeps it in memory for a limited time.
+- id: ats135-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell the private key apart from the public key.
+  source_readings:
+  - sections/section-010/module-10/course-030-ssh-keys.md
+  prompt: After `ssh-keygen -t ed25519`, which file do you give to the Git server?
+  options:
+  - id: a
+    text: '`~/.ssh/id_ed25519`'
+    explanation: That is the private key. It must never leave your computer.
+  - id: b
+    text: '`~/.ssh/id_ed25519.pub`'
+    explanation: Correct. The public key is safe to share, and the server uses it to check your private
+      key.
+  - id: c
+    text: '`~/.ssh/known_hosts`'
+    explanation: That file lists the servers you trust. It holds no key of yours.
+  - id: d
+    text: '`~/.git-credentials`'
+    explanation: That file belongs to the `store` credential helper, not to SSH.
+  correct_option: b
+  explanation: Only the file that ends in `.pub` goes to the server. The private key proves who you are
+    and must stay secret.
+- id: ats135-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the host key question on the first SSH connection.
+  source_readings:
+  - sections/section-010/module-10/course-030-ssh-keys.md
+  prompt: On the first `ssh -T -p 2222 git@localhost`, SSH asks "Are you sure you want to continue connecting
+    (yes/no/[fingerprint])?". What is it asking?
+  options:
+  - id: a
+    text: Whether to upload your public key to the server.
+    explanation: SSH never uploads your key. You give the public key to the server yourself.
+  - id: b
+    text: Whether to create a new key pair.
+    explanation: Key pairs come from `ssh-keygen`, not from `ssh`.
+  - id: c
+    text: Whether to trust the server's host key, which SSH has not seen before.
+    explanation: Correct. After `yes`, SSH saves it in `~/.ssh/known_hosts` and warns you if it ever changes.
+  - id: d
+    text: Whether to save your password.
+    explanation: SSH with a key pair uses no password.
+  correct_option: c
+  explanation: SSH checks the server as well as you. It records the server's host key on the first connection
+    and compares it on every later one.
+- id: ats135-010-01-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read an SSH remote address.
+  source_readings:
+  - sections/section-010/module-10/course-030-ssh-keys.md
+  prompt: In the remote address `ssh://git@localhost:2222/student/bridge.git`, which part tells the server
+    which account you are?
+  options:
+  - id: a
+    text: '`git`, the user name in the address.'
+    explanation: Every user connects as `git`. It is the same for everybody.
+  - id: b
+    text: '`student`, the account in the path.'
+    explanation: The path names the repository and the account that owns it, not the person who connects.
+  - id: c
+    text: 'None of the address: the server finds your account from your SSH key.'
+    explanation: Correct. The server matches your key to the account that holds its public key.
+  - id: d
+    text: '`2222`, the port.'
+    explanation: The port only says where the server listens.
+  correct_option: c
+  explanation: On a Git server, everybody logs in as `git`. The public key that matches your private key
+    tells the server who you are.

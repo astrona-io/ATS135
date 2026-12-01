@@ -1,0 +1,204 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats135-010-03
+course_id: ATS135
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Feature Branches And Pull Requests
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats135-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why teams use feature branches.
+  source_readings:
+  - sections/section-010/module-30/course-010-feature-branches-and-pull-requests.md
+  prompt: Why do teams put each change on its own feature branch instead of committing to `main`?
+  options:
+  - id: a
+    text: Git allows only one commit per branch.
+    explanation: A branch can hold any number of commits.
+  - id: b
+    text: '`main` stays unchanged while the change is written and reviewed.'
+    explanation: Correct. The change joins `main` only when it is ready.
+  - id: c
+    text: Feature branches make pushes faster.
+    explanation: The speed of a push does not depend on the branch.
+  - id: d
+    text: A feature branch cannot be pushed, so it stays private.
+    explanation: You push feature branches so that others can review them.
+  correct_option: b
+  explanation: A feature branch keeps one change apart from `main` until the team has reviewed it.
+- id: ats135-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a pull request.
+  source_readings:
+  - sections/section-010/module-30/course-010-feature-branches-and-pull-requests.md
+  prompt: What is a pull request?
+  options:
+  - id: a
+    text: A Git command that downloads a branch.
+    explanation: Downloading is `git fetch` or `git pull`. A pull request is not a Git command.
+  - id: b
+    text: A request, stored on the hosting service, to merge one branch into another after review.
+    explanation: Correct. Teammates review it and then merge it.
+  - id: c
+    text: Another name for `git pull --rebase`.
+    explanation: That is a Git command; a pull request lives on the server.
+  - id: d
+    text: A setting that blocks pushes to `main`.
+    explanation: Hosting services can protect branches, but that is a different feature.
+  correct_option: b
+  explanation: A pull request is a hosting service feature. It shows a branch's commits and asks to merge
+    them into a base branch.
+- id: ats135-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a pull request follows.
+  source_readings:
+  - sections/section-010/module-30/course-010-feature-branches-and-pull-requests.md
+  prompt: You opened a pull request for `radio-check` and then push one more commit to `radio-check`.
+    What does the pull request show?
+  options:
+  - id: a
+    text: The new commit too, because the pull request follows the branch.
+    explanation: Correct. Its reference `refs/pull/1/head` moves with the branch.
+  - id: b
+    text: Only the commits from the moment it was opened.
+    explanation: A pull request is not fixed to one commit.
+  - id: c
+    text: Nothing, because the pull request was closed by the push.
+    explanation: A push does not close a pull request.
+  - id: d
+    text: An error, because a branch with a pull request cannot receive pushes.
+    explanation: You can push to the branch at any time.
+  correct_option: a
+  explanation: A pull request follows its head branch. Every push to the branch updates it.
+- id: ats135-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Describe what git rebase does.
+  source_readings:
+  - sections/section-010/module-30/course-020-rebase.md
+  prompt: You are on `radio-check` and run `git rebase main`. What happens?
+  options:
+  - id: a
+    text: '`main` moves to the last commit of `radio-check`.'
+    explanation: The current branch moves, not `main`.
+  - id: b
+    text: Git makes one merge commit that joins both branches.
+    explanation: That is `git merge`. A rebase makes no merge commit.
+  - id: c
+    text: Git applies the commits of `radio-check` that are not on `main` again on top of `main`, as new
+      commits.
+    explanation: Correct. The copies get new IDs.
+  - id: d
+    text: Git deletes the commits of `radio-check`.
+    explanation: The changes stay; they are applied again as new commits.
+  correct_option: c
+  explanation: A rebase replays the branch's own commits on top of the new base, so the history stays
+    in one straight line.
+- id: ats135-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Update a feature branch before a rebase.
+  source_readings:
+  - sections/section-010/module-30/course-020-rebase.md
+  prompt: A teammate pushed a commit to `main` on the server. You want your feature branch on top of it.
+    Which order works?
+  options:
+  - id: a
+    text: Rebase onto `main`, then pull `main`.
+    explanation: The rebase would use your old `main`, without the teammate's commit.
+  - id: b
+    text: Switch to `main` and `git pull`, switch to the feature branch, then `git rebase main`.
+    explanation: Correct. Your `main` must have the new commit before you rebase onto it.
+  - id: c
+    text: Run `git rebase origin` on `main`.
+    explanation: You rebase the feature branch, not `main`.
+  - id: d
+    text: Push the feature branch, then pull it.
+    explanation: That does not bring the teammate's commit into the branch.
+  correct_option: b
+  explanation: Update the base first, then rebase the feature branch onto it.
+- id: ats135-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Push a rebased branch safely.
+  source_readings:
+  - sections/section-010/module-30/course-020-rebase.md
+  prompt: After a rebase, `git push` is rejected with `(non-fast-forward)`. What is the safe next step
+    for your own feature branch?
+  options:
+  - id: a
+    text: '`git pull`, then `git push`.'
+    explanation: A pull merges the old commits back, and the branch holds every change twice.
+  - id: b
+    text: '`git push --force`'
+    explanation: That works, but it deletes any commit a teammate pushed to the branch since your last
+      fetch.
+  - id: c
+    text: '`git push --force-with-lease`'
+    explanation: Correct. It replaces the branch only if it still points where your `origin/<branch>`
+      says.
+  - id: d
+    text: Delete the branch and open a new pull request.
+    explanation: That loses the review history for no reason.
+  correct_option: c
+  explanation: The rebase replaced your commits, so the server must accept a forced update. `--force-with-lease`
+    makes it safe.
+- id: ats135-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Copy a single commit with cherry-pick.
+  source_readings:
+  - sections/section-010/module-30/course-030-cherry-pick.md
+  prompt: '`main` needs only the last commit of the branch `crew-roster`. You are on `main`. Which command
+    copies it?'
+  options:
+  - id: a
+    text: '`git merge crew-roster`'
+    explanation: A merge brings every commit of the branch.
+  - id: b
+    text: '`git rebase crew-roster`'
+    explanation: That moves `main` onto the branch with all its commits.
+  - id: c
+    text: '`git cherry-pick crew-roster`'
+    explanation: Correct. The branch name stands for its last commit, and only that commit is copied.
+  - id: d
+    text: '`git switch crew-roster`'
+    explanation: That only changes the current branch.
+  correct_option: c
+  explanation: '`git cherry-pick <commit>` applies the change of one commit to the current branch as a
+    new commit.'
+- id: ats135-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Stop a rebase or cherry-pick with a conflict.
+  source_readings:
+  - sections/section-010/module-30/course-030-cherry-pick.md
+  prompt: A cherry-pick stops with `CONFLICT (content)`. You want the branch back exactly as it was before.
+    Which command does that?
+  options:
+  - id: a
+    text: '`git cherry-pick --continue`'
+    explanation: That finishes the pick after you fixed and staged the files.
+  - id: b
+    text: '`git cherry-pick --skip`'
+    explanation: That drops this commit and goes on with the next one.
+  - id: c
+    text: '`git restore .`'
+    explanation: That restores files but leaves the cherry-pick in progress.
+  - id: d
+    text: '`git cherry-pick --abort`'
+    explanation: Correct. It stops the pick and restores the branch and the files.
+  correct_option: d
+  explanation: '`--abort` cancels a cherry-pick or a rebase and restores the state from before it started.'

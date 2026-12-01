@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-135-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM with git 2.43 and the lab Git server (Gitea). The image reference below is the
+  # only place to change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: main-updated
+    description: "The local main equals main on the lab Git server"
+    type: file
+    source: vm/validate-main-updated.sh
+    points: 1
+  - name: branch-rebased
+    description: "signal-timer starts from the server's main and adds its two commits on top, without a merge commit"
+    type: file
+    source: vm/validate-branch-rebased.sh
+    points: 1
+  - name: branch-pushed
+    description: "The branch signal-timer on the lab Git server equals the local signal-timer"
+    type: file
+    source: vm/validate-branch-pushed.sh
+    points: 1
+  - name: pull-request
+    description: "An open pull request titled \"Add the signal timer\" asks to merge signal-timer into main of student/beacon"
+    type: file
+    source: vm/validate-pull-request.sh
+    points: 1

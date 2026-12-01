@@ -1,0 +1,207 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats135-010-02
+course_id: ATS135
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Fetch, Pull And Push
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats135-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a remote-tracking branch.
+  source_readings:
+  - sections/section-010/module-20/course-010-fetch-and-remote-tracking-branches.md
+  prompt: What is `origin/main` in your local repository?
+  options:
+  - id: a
+    text: A second local branch you can commit to.
+    explanation: You cannot commit to a remote-tracking branch. Only `git fetch`, `git pull` and `git
+      push` move it.
+  - id: b
+    text: A read-only name that records where `main` was on the remote `origin` when Git last talked to
+      it.
+    explanation: Correct. It is a remote-tracking branch.
+  - id: c
+    text: A live link that always shows the server's current `main`.
+    explanation: It shows the state from the last fetch, pull or push, not the current state.
+  - id: d
+    text: The name of the server's default branch setting.
+    explanation: '`origin` is the remote and `main` is its branch; together they name a remote-tracking
+      branch.'
+  correct_option: b
+  explanation: '`origin/main` is a remote-tracking branch. Git updates it when it talks to the remote.'
+- id: ats135-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what git fetch changes.
+  source_readings:
+  - sections/section-010/module-20/course-010-fetch-and-remote-tracking-branches.md
+  prompt: A teammate pushed a commit to `main`. You run `git fetch`. What changes in your repository?
+  options:
+  - id: a
+    text: Your `main` moves to the new commit, and your files change.
+    explanation: That is what `git pull` does after the fetch.
+  - id: b
+    text: The new commit is downloaded and `origin/main` moves to it; `main` and your files stay the same.
+    explanation: Correct. `git fetch` moves only remote-tracking branches.
+  - id: c
+    text: Nothing, until you run `git status`.
+    explanation: '`git status` reads local data only; the download happens during `git fetch`.'
+  - id: d
+    text: Your uncommitted changes are replaced by the teammate's version.
+    explanation: '`git fetch` never touches your working tree.'
+  correct_option: b
+  explanation: '`git fetch` downloads commits and moves remote-tracking branches. Your local branches
+    and your working tree do not change.'
+- id: ats135-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare git fetch and git pull.
+  source_readings:
+  - sections/section-010/module-20/course-010-fetch-and-remote-tracking-branches.md
+  prompt: What does `git pull` do that `git fetch` does not?
+  options:
+  - id: a
+    text: It uploads your commits to the server.
+    explanation: Uploading is `git push`.
+  - id: b
+    text: It downloads tags only.
+    explanation: Both commands download commits; that is not the difference.
+  - id: c
+    text: After fetching, it integrates the upstream into your current branch.
+    explanation: Correct. `git pull` is a fetch followed by a merge or a rebase.
+  - id: d
+    text: It deletes branches that were removed on the server.
+    explanation: Neither command does that by default.
+  correct_option: c
+  explanation: '`git pull` runs `git fetch` and then merges or rebases the upstream into the current branch.'
+- id: ats135-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read git status after a fetch.
+  source_readings:
+  - sections/section-010/module-20/course-010-fetch-and-remote-tracking-branches.md
+  prompt: After `git fetch`, `git status` says "Your branch is behind 'origin/main' by 1 commit, and can
+    be fast-forwarded." What does `git pull` do next?
+  options:
+  - id: a
+    text: It moves `main` forward to the commit of `origin/main` without a merge commit.
+    explanation: Correct. Your branch has no commits of its own, so Git only moves it forward.
+  - id: b
+    text: It creates a merge commit that joins `main` and `origin/main`.
+    explanation: A merge commit is needed only when both sides have their own commits.
+  - id: c
+    text: It refuses, because your branch is behind.
+    explanation: Being behind is exactly the case `git pull` handles.
+  - id: d
+    text: It pushes your branch to the server.
+    explanation: '`git pull` never pushes.'
+  correct_option: a
+  explanation: A fast-forward moves the branch to the newer commit, because the newer commit already contains
+    the branch's history.
+- id: ats135-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Push a new branch and set its upstream.
+  source_readings:
+  - sections/section-010/module-20/course-020-push-and-upstream.md
+  prompt: You created the branch `crew-roster` and committed on it. A plain `git push` fails with "The
+    current branch crew-roster has no upstream branch." Which command pushes the branch and links it to
+    its remote copy?
+  options:
+  - id: a
+    text: '`git push origin main`'
+    explanation: That pushes `main`, not `crew-roster`.
+  - id: b
+    text: '`git push -u origin crew-roster`'
+    explanation: Correct. `-u` sets `origin/crew-roster` as the upstream of `crew-roster`.
+  - id: c
+    text: '`git fetch -u origin crew-roster`'
+    explanation: '`git fetch` does not send commits.'
+  - id: d
+    text: '`git branch -u crew-roster`'
+    explanation: There is no remote branch to link to until you push.
+  correct_option: b
+  explanation: '`git push -u origin <branch>` pushes a new branch and records the upstream, so later pushes
+    need no options.'
+- id: ats135-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain where the upstream is stored.
+  source_readings:
+  - sections/section-010/module-20/course-020-push-and-upstream.md
+  prompt: Where does Git save the upstream of the branch `crew-roster`?
+  options:
+  - id: a
+    text: On the server, in the branch's settings.
+    explanation: The upstream is a local setting; the server does not know it.
+  - id: b
+    text: In the file `~/.gitconfig`.
+    explanation: That file holds global settings. Branch settings live in the repository.
+  - id: c
+    text: In `.git/config`, as `branch.crew-roster.remote` and `branch.crew-roster.merge`.
+    explanation: Correct. `git config --get-regexp '^branch\.'` lists them.
+  - id: d
+    text: In the commit message of the last commit.
+    explanation: Commits do not store branch settings.
+  correct_option: c
+  explanation: 'The upstream is two settings in the repository''s `.git/config`: the remote and the branch
+    on that remote.'
+- id: ats135-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a rejected push.
+  source_readings:
+  - sections/section-010/module-20/course-030-rejected-pushes.md
+  prompt: '`git push` prints `! [rejected]        main -> main (fetch first)`. What happened?'
+  options:
+  - id: a
+    text: The server deleted your commit.
+    explanation: A rejected push changes nothing on the server and keeps your commits.
+  - id: b
+    text: Your SSH key is not on the server.
+    explanation: That fails earlier with `Permission denied (publickey).`
+  - id: c
+    text: The server's `main` has commits that your `main` does not have, so the server kept its branch
+      as it was.
+    explanation: Correct. Accepting the push would drop those commits.
+  - id: d
+    text: Your branch has no upstream.
+    explanation: That gives the message "has no upstream branch", not a rejection.
+  correct_option: c
+  explanation: The server accepts a push only when it moves the branch forward. Pull the remote commits
+    into your branch, then push again.
+- id: ats135-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Fix a rejected push without losing work.
+  source_readings:
+  - sections/section-010/module-20/course-030-rejected-pushes.md
+  prompt: Your push to the shared branch `main` was rejected because a teammate pushed first. What is
+    the safe fix?
+  options:
+  - id: a
+    text: '`git push --force`'
+    explanation: That deletes the teammate's commit from the server.
+  - id: b
+    text: Delete your clone and clone the repository again.
+    explanation: That throws away your own commit.
+  - id: c
+    text: '`git reset --hard origin/main`, then push.'
+    explanation: That throws away your commit, and there is nothing left to push.
+  - id: d
+    text: '`git pull --no-rebase` or `git pull --rebase`, then `git push`.'
+    explanation: Correct. Both bring the teammate's commit into your branch, so the push only moves `main`
+      forward.
+  correct_option: d
+  explanation: Integrate the remote commits with a pull, by merge or by rebase, and push again. Never
+    force a shared branch.

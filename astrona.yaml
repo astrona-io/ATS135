@@ -109,7 +109,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: git-push
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Push a new branch with an upstream, then fix a rejected push by integrating the remote
       commits without force.
